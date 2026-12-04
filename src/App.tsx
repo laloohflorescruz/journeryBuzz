@@ -20,6 +20,7 @@ import ServiceRequests from './pages/ServiceRequests';
 import ServiceCatalog from './pages/ServiceCatalog';
 import RentACar from './pages/RentACar';
 import AgenciasAlquiler from './pages/AgenciasAlquiler';
+import ServiciosTransporte from './pages/ServiciosTransporte';
 import Tours from './pages/Tours';
 import Itineraries from './pages/Itineraries';
 import Reservations from './pages/Reservations';
@@ -150,6 +151,14 @@ function App() {
             element={
               <ProtectedRoute requirePermission="vehicle:view">
                 <AppLayout><AgenciasAlquiler /></AppLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/transport-services"
+            element={
+              <ProtectedRoute requirePermission="vehicle:view">
+                <AppLayout><ServiciosTransporte /></AppLayout>
               </ProtectedRoute>
             }
           />

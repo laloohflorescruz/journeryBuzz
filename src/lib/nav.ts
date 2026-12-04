@@ -21,6 +21,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/restaurantes', labelKey: 'nav.restaurantes', icon: 'utensils', permission: 'restaurant:view' },
   { to: '/rent-a-car', labelKey: 'nav.rentACar', icon: 'car', permission: 'vehicle:view' },
   { to: '/rental-agencies', labelKey: 'nav.rentalAgencies', icon: 'car', permission: 'vehicle:view' },
+  { to: '/transport-services', labelKey: 'nav.transportServices', icon: 'bus', permission: 'vehicle:view' },
   { to: '/tours', labelKey: 'nav.tours', icon: 'van', permission: 'tour:view' },
   { to: '/city-tours', labelKey: 'nav.cityTours', icon: 'city', permission: 'tour:view' },
   // No hay recurso `itinerary` en el catálogo RBAC; los itinerarios acompañan a
