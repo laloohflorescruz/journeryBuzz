@@ -41,6 +41,22 @@ export type Accommodation = {
   company: CompanyRef | null;
   creator_contact: { id: number; username: string } | null;
   last_edited_by_username: string | null;
+  // Contacto y datos prácticos (opcionales).
+  website?: string;
+  phone?: string;
+  email?: string;
+  address?: string;
+  stars?: number | null;
+  chain?: string;
+  check_in_time?: string | null;
+  check_out_time?: string | null;
+  payment_methods?: string[];
+  wheelchair?: '' | 'yes' | 'limited' | 'no' | string;
+  smoking?: '' | 'no' | 'outside' | 'separated' | 'yes' | string;
+  has_bar?: boolean;
+  socials?: { facebook?: string; instagram?: string };
+  /** 'osm' = ficha importada de OpenStreetMap; solo lectura. */
+  source?: string;
   is_active: boolean;
   is_draft: boolean;
   created_at: string | null;

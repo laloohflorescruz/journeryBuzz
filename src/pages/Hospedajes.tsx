@@ -6,6 +6,7 @@ import Icon from '../components/Icon';
 import IconSelect from '../components/IconSelect';
 import { ImageUploader, GalleryUploader } from '../components/ImageUploader';
 import RichTextEditor from '../components/RichTextEditor';
+import StayContactFields, { emptyStayContact, stayContactFromApi, stayContactToApi } from '../components/StayContactFields';
 import {
   listAccommodations, createAccommodation, updateAccommodation, deleteAccommodation,
   getAccommodation, AMENITY_FLAGS,
@@ -50,9 +51,10 @@ const FLAG_I18N: Record<AmenityFlag, string> = {
   mountain_view: 'mountainView', city_view: 'cityView', fireplace: 'fireplace', hot_tub: 'hotTub',
 };
 
-type FormTab = 'general' | 'precio' | 'multimedia' | 'comodidades';
+type FormTab = 'general' | 'contacto' | 'precio' | 'multimedia' | 'comodidades';
 const TABS: { key: FormTab; label: string }[] = [
   { key: 'general', label: '📝 General' },
+  { key: 'contacto', label: '📞 Contacto y datos' },
   { key: 'precio', label: '💰 Precio & capacidad' },
   { key: 'multimedia', label: '🖼️ Multimedia' },
   { key: 'comodidades', label: '🏷️ Comodidades' },
@@ -71,6 +73,7 @@ const EMPTY_FORM = () => ({
   rating: '', reviews: '', rooms: '1',
   image: '', gallery: [] as string[], amenities: [] as string[],
   is_active: true, is_draft: false,
+  contact: emptyStayContact(),
   ...emptyFlags(),
 });
 type FormState = ReturnType<typeof EMPTY_FORM>;
@@ -160,6 +163,7 @@ function Hospedajes() {
         rooms: String(a.rooms ?? 1),
         image: a.image ?? '', gallery: a.gallery ?? [], amenities: a.amenities ?? [],
         is_active: a.is_active, is_draft: a.is_draft,
+        contact: stayContactFromApi(a),
         ...flags,
       });
       // Rellena el desplegable de ciudades del país del hospedaje.
@@ -205,6 +209,7 @@ function Hospedajes() {
       is_active: form.is_active,
       is_draft: form.is_draft,
       ...Object.fromEntries(AMENITY_FLAGS.map((f) => [f, form[f]])),
+      ...stayContactToApi(form.contact),
     };
     try {
       if (editingId) {
@@ -355,6 +360,11 @@ function Hospedajes() {
                   </label>
                 </div>
               </div>
+            )}
+
+            {/* ── CONTACTO Y DATOS PRÁCTICOS ── */}
+            {formTab === 'contacto' && (
+              <StayContactFields value={form.contact} onChange={(v) => set('contact', v)} />
             )}
 
             {/* ── PRECIO & CAPACIDAD ── */}
