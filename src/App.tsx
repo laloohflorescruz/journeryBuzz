@@ -13,6 +13,7 @@ import { ForgotPassword, ResetPassword } from './pages/PasswordReset';
 import Dashboard from './pages/Dashboard';
 import CityTours from './pages/CityTours';
 import Hospedajes from './pages/Hospedajes';
+import Restaurantes from './pages/Restaurantes';
 import PublicProfile from './pages/PublicProfile';
 import Coupons from './pages/Coupons';
 import ServiceRequests from './pages/ServiceRequests';
@@ -107,6 +108,14 @@ function App() {
             element={
               <ProtectedRoute requirePermission="accommodation:view">
                 <AppLayout><Hospedajes /></AppLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/restaurantes"
+            element={
+              <ProtectedRoute requirePermission="restaurant:view">
+                <AppLayout><Restaurantes /></AppLayout>
               </ProtectedRoute>
             }
           />

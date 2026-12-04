@@ -18,6 +18,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { to: '/', labelKey: 'nav.dashboard', icon: 'chart-bar', end: true },
   { to: '/hospedajes', labelKey: 'nav.hospedajes', icon: 'bed', permission: 'accommodation:view' },
+  { to: '/restaurantes', labelKey: 'nav.restaurantes', icon: 'utensils', permission: 'restaurant:view' },
   { to: '/rent-a-car', labelKey: 'nav.rentACar', icon: 'car', permission: 'vehicle:view' },
   { to: '/tours', labelKey: 'nav.tours', icon: 'van', permission: 'tour:view' },
   { to: '/city-tours', labelKey: 'nav.cityTours', icon: 'city', permission: 'tour:view' },
