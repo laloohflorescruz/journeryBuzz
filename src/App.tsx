@@ -19,6 +19,7 @@ import Coupons from './pages/Coupons';
 import ServiceRequests from './pages/ServiceRequests';
 import ServiceCatalog from './pages/ServiceCatalog';
 import RentACar from './pages/RentACar';
+import AgenciasAlquiler from './pages/AgenciasAlquiler';
 import Tours from './pages/Tours';
 import Itineraries from './pages/Itineraries';
 import Reservations from './pages/Reservations';
@@ -141,6 +142,14 @@ function App() {
             element={
               <ProtectedRoute requirePermission="vehicle:view">
                 <AppLayout><RentACar /></AppLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/rental-agencies"
+            element={
+              <ProtectedRoute requirePermission="vehicle:view">
+                <AppLayout><AgenciasAlquiler /></AppLayout>
               </ProtectedRoute>
             }
           />
