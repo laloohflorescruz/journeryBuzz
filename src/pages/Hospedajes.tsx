@@ -7,6 +7,7 @@ import IconSelect from '../components/IconSelect';
 import { ImageUploader, GalleryUploader } from '../components/ImageUploader';
 import RichTextEditor from '../components/RichTextEditor';
 import StayContactFields, { emptyStayContact, stayContactFromApi, stayContactToApi } from '../components/StayContactFields';
+import { VillaCapacityFields, ExternalListingsFields, emptyVilla, villaFromApi, villaToApi } from '../components/VillaFields';
 import {
   listAccommodations, createAccommodation, updateAccommodation, deleteAccommodation,
   getAccommodation, AMENITY_FLAGS,
@@ -74,6 +75,7 @@ const EMPTY_FORM = () => ({
   image: '', gallery: [] as string[], amenities: [] as string[],
   is_active: true, is_draft: false,
   contact: emptyStayContact(),
+  villa: emptyVilla(),
   ...emptyFlags(),
 });
 type FormState = ReturnType<typeof EMPTY_FORM>;
@@ -164,6 +166,7 @@ function Hospedajes() {
         image: a.image ?? '', gallery: a.gallery ?? [], amenities: a.amenities ?? [],
         is_active: a.is_active, is_draft: a.is_draft,
         contact: stayContactFromApi(a),
+        villa: villaFromApi(a),
         ...flags,
       });
       // Rellena el desplegable de ciudades del país del hospedaje.
@@ -210,6 +213,7 @@ function Hospedajes() {
       is_draft: form.is_draft,
       ...Object.fromEntries(AMENITY_FLAGS.map((f) => [f, form[f]])),
       ...stayContactToApi(form.contact),
+      ...villaToApi(form.villa),
     };
     try {
       if (editingId) {
@@ -364,7 +368,10 @@ function Hospedajes() {
 
             {/* ── CONTACTO Y DATOS PRÁCTICOS ── */}
             {formTab === 'contacto' && (
-              <StayContactFields value={form.contact} onChange={(v) => set('contact', v)} />
+              <div className="space-y-6">
+                <StayContactFields value={form.contact} onChange={(v) => set('contact', v)} />
+                <ExternalListingsFields value={form.villa} onChange={(v) => set('villa', v)} />
+              </div>
             )}
 
             {/* ── PRECIO & CAPACIDAD ── */}
@@ -383,6 +390,10 @@ function Hospedajes() {
                   <Input label={t('hospedajes.rooms')} type="number" min="1" value={form.rooms}
                     onChange={(e) => set('rooms', e.target.value)} />
                 </div>
+
+                {(form.accommodation_type === 'villa' || form.accommodation_type === 'apartment') && (
+                  <VillaCapacityFields value={form.villa} onChange={(v) => set('villa', v)} />
+                )}
 
                 <div className="border-t border-slate-100 pt-5">
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:max-w-md">
@@ -585,6 +596,11 @@ function Hospedajes() {
                         {a.is_draft && (
                           <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700">Borrador</span>
                         )}
+                        {/* Lo confirma el equipo de Journery; hasta entonces «Reservar» sale desactivado en el portal. */}
+                        <span title={a.is_confirmed ? undefined : 'El equipo de Journery revisará el alojamiento y activará las reservas.'}
+                          className={`rounded-full px-2.5 py-1 text-xs font-medium ${a.is_confirmed ? 'bg-sky-50 text-sky-700' : 'bg-slate-100 text-slate-500'}`}>
+                          {a.is_confirmed ? 'Reservas activas' : 'Reservas pendientes de confirmar'}
+                        </span>
                       </div>
                     </td>
                     <td className="px-4 py-3 text-right">

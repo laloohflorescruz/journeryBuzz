@@ -55,6 +55,14 @@ export type Accommodation = {
   smoking?: '' | 'no' | 'outside' | 'separated' | 'yes' | string;
   has_bar?: boolean;
   socials?: { facebook?: string; instagram?: string };
+  // Villas / alquiler vacacional (la casa entera) y anuncios propios en otras plataformas.
+  max_guests?: number | null;
+  bedrooms?: number | null;
+  bathrooms?: string | number | null;
+  external_listings?: { platform?: string; url: string }[];
+  /** Reservas activas: solo lo cambia el equipo (POST /accommodations/<id>/confirm/). */
+  is_confirmed?: boolean;
+  confirmed_at?: string | null;
   /** 'osm' = ficha importada de OpenStreetMap; solo lectura. */
   source?: string;
   is_active: boolean;
